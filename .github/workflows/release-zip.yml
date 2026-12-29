@@ -1,6 +1,6 @@
 name: Build HACS Release ZIP
 
-on:
+"on":
   push:
     branches: [main]
   release:
