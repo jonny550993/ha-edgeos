@@ -419,13 +419,13 @@ class Coordinator(DataUpdateCoordinator):
             device_registry = dr.async_get(self.hass)
             system_device = device_registry.async_get_or_create(
                 config_entry_id=self.config_manager.entry_id,
-                identifiers=system_device_info["identifiers"],
-                name=system_device_info.get("name"),
-                model=system_device_info.get("model"),
-                manufacturer=system_device_info.get("manufacturer"),
-                hw_version=system_device_info.get("hw_version"),
+                identifiers=system_device_info.identifiers,
+                name=system_device_info.name,
+                model=system_device_info.model,
+                manufacturer=system_device_info.manufacturer,
+                hw_version=system_device_info.hw_version,
             )
-            device_info["via_device_id"] = system_device.id
+            device_info.via_device_id = system_device.id
 
         return device_info
 
